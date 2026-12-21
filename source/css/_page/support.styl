@@ -1,0 +1,214 @@
+/* Support page: dark glass, gold glow, bold pricing. */
+.support-page
+  .support-hero
+    position: relative
+    overflow: hidden
+    background: radial-gradient(600px 300px at 85% -10%, rgba(212, 175, 55, .35), transparent 60%), radial-gradient(500px 260px at 0% 110%, rgba(66, 89, 239, .45), transparent 60%), linear-gradient(135deg, #050b18, #0d1f3c 60%, #12294d)
+    border: 1px solid rgba(212, 175, 55, .35)
+    border-radius: 20px
+    color: #fff
+    padding: 2.6rem 2.2rem
+    margin-bottom: 1.6rem
+    box-shadow: 0 24px 50px -20px rgba(5, 11, 24, .8)
+    h2
+      margin: 0 0 .7rem
+      border: none
+      padding: 0
+      font-size: 2rem
+      font-weight: 900
+      background: linear-gradient(90deg, #fff, #f3d27a)
+      -webkit-background-clip: text
+      background-clip: text
+      color: transparent
+    p
+      margin: 0
+      color: rgba(255, 255, 255, .85)
+      line-height: 1.8
+      font-size: .98rem
+      max-width: 580px
+    .support-hero-tag
+      display: inline-block
+      color: #f3d27a
+      border: 1px solid rgba(243, 210, 122, .6)
+      background: rgba(212, 175, 55, .12)
+      border-radius: 999px
+      padding: .2rem .9rem
+      font-size: .78rem
+      font-weight: 800
+      letter-spacing: .18em
+      margin-bottom: 1.1rem
+    .support-stats
+      display: flex
+      gap: 2.2rem
+      margin-top: 1.6rem
+      flex-wrap: wrap
+      div
+        b
+          display: block
+          font-size: 1.35rem
+          color: #f3d27a
+        span
+          font-size: .82rem
+          color: rgba(255, 255, 255, .7)
+  .support-section
+    display: flex
+    align-items: center
+    gap: .6rem
+    font-size: 1.3rem
+    font-weight: 900
+    margin: 2rem 0 1rem
+    &::before
+      content: ''
+      width: 5px
+      height: 1.15em
+      border-radius: 3px
+      background: linear-gradient(#f3d27a, #b8912a)
+      box-shadow: 0 0 12px rgba(212, 175, 55, .7)
+  .support-grid
+    display: grid
+    grid-template-columns: repeat(3, 1fr)
+    gap: 1rem
+    +maxWidth768()
+      grid-template-columns: 1fr
+  .support-card
+    background: linear-gradient(160deg, var(--anzhiyu-card-bg), rgba(212, 175, 55, .05))
+    border: var(--style-border)
+    border-radius: 16px
+    padding: 1.5rem
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+    &:hover
+      border-color: rgba(212, 175, 55, .85)
+      box-shadow: 0 18px 36px -14px rgba(212, 175, 55, .55)
+      transform: translateY(-5px)
+    .support-icon
+      width: 50px
+      height: 50px
+      border-radius: 14px
+      background: linear-gradient(135deg, #d4af37, #8a6d1f)
+      color: #141005
+      display: flex
+      align-items: center
+      justify-content: center
+      font-size: 1.4rem
+      margin-bottom: 1rem
+      box-shadow: 0 10px 20px -8px rgba(212, 175, 55, .8)
+    h3
+      margin: 0 0 .45rem
+      font-size: 1.08rem
+    p
+      color: var(--anzhiyu-secondtext)
+      font-size: .9rem
+      line-height: 1.65
+      margin: 0 0 1rem
+    a
+      font-weight: 800
+      color: #b8912a
+  .pricing-grid
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: 1rem
+    +maxWidth768()
+      grid-template-columns: 1fr
+  .pricing-card
+    position: relative
+    background: linear-gradient(165deg, #0d1f3c, #0a1628)
+    border: 1px solid rgba(255, 255, 255, .12)
+    border-radius: 16px
+    padding: 1.5rem
+    color: #fff
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+    &:hover
+      border-color: rgba(212, 175, 55, .9)
+      box-shadow: 0 20px 40px -16px rgba(212, 175, 55, .6)
+      transform: translateY(-5px)
+    &.featured
+      border: 1px solid rgba(212, 175, 55, .9)
+      background: radial-gradient(400px 200px at 90% 0%, rgba(212, 175, 55, .28), transparent 60%), linear-gradient(165deg, #12294d, #0a1628)
+      .pricing-badge
+        position: absolute
+        top: -12px
+        right: 16px
+        background: linear-gradient(135deg, #f3d27a, #b8912a)
+        color: #141005
+        font-size: .76rem
+        font-weight: 900
+        padding: .25rem .8rem
+        border-radius: 999px
+        box-shadow: 0 8px 16px -6px rgba(212, 175, 55, .9)
+    .pricing-head
+      display: flex
+      justify-content: space-between
+      align-items: baseline
+      border-bottom: 1px dashed rgba(255, 255, 255, .18)
+      padding-bottom: .9rem
+      margin-bottom: .9rem
+      h3
+        margin: 0
+        color: #fff
+        font-size: 1.08rem
+      .price
+        color: #ff9a4d
+        font-weight: 900
+        white-space: nowrap
+        font-size: 1.25rem
+        text-shadow: 0 0 18px rgba(255, 138, 61, .45)
+    p
+      color: rgba(255, 255, 255, .78)
+      font-size: .92rem
+      line-height: 1.7
+      margin: 0 0 1.1rem
+    .pricing-cta
+      display: inline-block
+      background: linear-gradient(135deg, #f3d27a, #b8912a)
+      color: #141005
+      font-weight: 900
+      font-size: .9rem
+      padding: .5rem 1.3rem
+      border-radius: 999px
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+      &:hover
+        transform: translateY(-2px)
+        box-shadow: 0 12px 22px -8px rgba(212, 175, 55, .9)
+  .support-pay
+    color: var(--anzhiyu-secondtext)
+    font-size: .9rem
+    margin-top: 1.2rem
+  .support-faq
+    details
+      background: var(--anzhiyu-card-bg)
+      border: var(--style-border)
+      border-radius: 12px
+      padding: 1rem 1.2rem
+      margin-bottom: .7rem
+      summary
+        font-weight: 700
+        cursor: pointer
+      p
+        color: var(--anzhiyu-secondtext)
+        font-size: .92rem
+        line-height: 1.7
+        margin: .7rem 0 0
+  .support-note
+    border-left: 4px solid #d4af37
+    background: rgba(212, 175, 55, .1)
+    border-radius: 10px
+    padding: 1rem 1.2rem
+    color: var(--anzhiyu-secondtext)
+    font-size: .92rem
+    line-height: 1.7
+    margin-top: 1.5rem
+  .support-card, .pricing-card
+    cursor: pointer
+  a:focus-visible, summary:focus-visible
+    outline: 2px solid #d4af37
+    outline-offset: 3px
+    border-radius: 6px
+  @media (prefers-reduced-motion: reduce)
+    .support-card, .pricing-card, .pricing-cta
+      transition: none
+      &:hover
+        transform: none
+  .support-card a, .pricing-cta
+    text-decoration: none !important
+    border-bottom: none !important
+    background-image: none
