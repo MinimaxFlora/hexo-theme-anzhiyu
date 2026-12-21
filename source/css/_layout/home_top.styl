@@ -55,3 +55,24 @@
       line-height: 1;
   +maxWidth1200()
     display: none;
+
+/* Dark card in dark mode; sliding skill icons occupy the right side only. */
+[data-theme='dark'] #random-banner
+  background: #17181d
+  .banners-title-big, .banners-title-small
+    color: #fff
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45)
+#random-banner:hover .banners-title
+  opacity: 0
+#random-banner #skills-tags-group-all
+  margin-left: 54%
+  .tags-group-wrapper
+    margin-top: 0.4rem
+  .tags-group-icon
+    width: 120px
+    height: 120px
+    border-radius: 30px
+    img
+      width: 60px
+  .tags-group-icon-pair .tags-group-icon:nth-child(even)
+    transform: translate(-60px)

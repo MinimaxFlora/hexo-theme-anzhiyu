@@ -601,3 +601,21 @@ if hexo-config('aside.enable')
 @media screen and (max-width: 992px)
   #aside-content > .card-info
     background-size: 100% 70%
+
+/* Avatar frame overlay; no white disc or rim inside the frame. */
+.card-info .author-info-avatar
+  overflow: visible
+  background: transparent
+  border: none
+  box-shadow: none
+  .avatar-img
+    background: transparent
+    border: none
+    box-shadow: none
+  &::after
+    content: ''
+    position: absolute
+    inset: -22%
+    background: url('/img/avatar-frame.png') center / contain no-repeat
+    pointer-events: none
+    z-index: 2
