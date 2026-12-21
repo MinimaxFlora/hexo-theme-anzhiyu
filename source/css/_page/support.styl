@@ -243,3 +243,19 @@
       transform: rotate(0) scale(1.05)
       box-shadow: 4px 10px 20px rgba(0, 0, 0, .28)
       color: #5d4037 !important
+  .support-grid, .pricing-grid
+    align-items: stretch
+  .support-card, .pricing-card
+    display: flex
+    flex-direction: column
+    height: 100%
+    box-sizing: border-box
+    a
+      margin-top: auto
+      align-self: flex-start
+  .pricing-card .pricing-cta
+    align-self: stretch
+    justify-content: center
+    height: 52px
+    font-size: 1rem
+    letter-spacing: .2em
