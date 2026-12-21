@@ -84,8 +84,8 @@
       width: 50px
       height: 50px
       border-radius: 14px
-      background: linear-gradient(135deg, #d4af37, #8a6d1f)
-      color: #141005
+      background: #fff
+      border: 1px solid rgba(212, 175, 55, .5)
       display: flex
       align-items: center
       justify-content: center
@@ -196,10 +196,6 @@
       transition: none
       &:hover
         transform: none
-  .support-card a, .pricing-cta
-    text-decoration: none !important
-    border-bottom: none !important
-    background-image: none
   /* Sticky-note links, same language as the airport register button. */
   .support-card a, .pricing-cta
     position: relative
@@ -209,7 +205,9 @@
     padding: 0 22px
     margin-top: 10px
     background: linear-gradient(180deg, #fff59d, #ffee58)
-    color: #5d4037 !important
+    color: #5d4037
+    text-decoration: none
+    border-bottom: none
     border: none
     border-radius: 2px 2px 14px 2px
     font-weight: 800
@@ -230,7 +228,9 @@
     &:hover
       transform: rotate(0) scale(1.05)
       box-shadow: 4px 10px 20px rgba(0, 0, 0, .28)
-      color: #5d4037 !important
+      color: #5d4037
+    text-decoration: none
+    border-bottom: none
   .support-grid, .pricing-grid
     align-items: stretch
   .support-card, .pricing-card
