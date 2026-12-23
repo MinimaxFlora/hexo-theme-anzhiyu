@@ -10,6 +10,8 @@
     padding: 2.6rem 2.2rem
     margin-bottom: 1.6rem
     box-shadow: var(--anzhiyu-shadow-black)
+    +maxWidth768()
+      padding: 2rem 1.4rem
     h2
       margin: 0 0 .7rem
       border: none
@@ -20,6 +22,8 @@
       -webkit-background-clip: text
       background-clip: text
       color: transparent
+      +maxWidth768()
+        font-size: 1.55rem
     p
       margin: 0
       color: rgba(255, 255, 255, .85)
@@ -70,16 +74,32 @@
     gap: 1rem
     +maxWidth768()
       grid-template-columns: 1fr
-  .support-card
-    background: linear-gradient(160deg, var(--anzhiyu-card-bg), rgba(212, 175, 55, .05))
-    border: var(--style-border)
+  .pricing-grid
+    display: grid
+    grid-template-columns: repeat(2, 1fr)
+    gap: 1rem
+    +maxWidth768()
+      grid-template-columns: 1fr
+  /* Gradient border via background-clip keeps the frame outside the content. */
+  .support-card, .pricing-card
+    display: flex
+    flex-direction: column
+    height: 100%
+    box-sizing: border-box
+    cursor: pointer
+    border: 1px solid transparent
     border-radius: 16px
     padding: 1.5rem
+    background-origin: border-box
+    background-clip: padding-box, border-box
     transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
     &:hover
-      border-color: rgba(212, 175, 55, .85)
       box-shadow: 0 18px 36px -14px rgba(212, 175, 55, .55)
       transform: translateY(-5px)
+  .support-card
+    &:hover
+      border-color: rgba(212, 175, 55, .85)
+    background-image: linear-gradient(var(--anzhiyu-card-bg), var(--anzhiyu-card-bg)), linear-gradient(135deg, rgba(212, 175, 55, .85), rgba(122, 90, 248, .55), rgba(212, 175, 55, .25))
     .support-icon
       width: 50px
       height: 50px
@@ -92,6 +112,23 @@
       font-size: 1.4rem
       margin-bottom: 1rem
       box-shadow: 0 10px 20px -8px rgba(212, 175, 55, .8)
+      a
+        display: flex
+        background: none
+        box-shadow: none
+        transform: none
+        padding: 0
+        margin: 0
+        height: auto
+        &::before
+          display: none
+      img
+        width: 28px !important
+        height: 28px !important
+        object-fit: contain
+        margin: 0 !important
+        border-radius: 0 !important
+        box-shadow: none !important
     h3
       margin: 0 0 .45rem
       font-size: 1.08rem
@@ -100,29 +137,14 @@
       font-size: .9rem
       line-height: 1.65
       margin: 0 0 1rem
-    a
-      font-weight: 800
-      color: #b8912a
-  .pricing-grid
-    display: grid
-    grid-template-columns: repeat(2, 1fr)
-    gap: 1rem
-    +maxWidth768()
-      grid-template-columns: 1fr
   .pricing-card
     position: relative
-    background: linear-gradient(165deg, #0d1f3c, #0a1628)
-    border: 1px solid rgba(255, 255, 255, .12)
-    border-radius: 16px
-    padding: 1.5rem
     color: #fff
-    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease
+    background-image: linear-gradient(165deg, #0d1f3c, #0a1628), linear-gradient(135deg, rgba(212, 175, 55, .9), rgba(122, 90, 248, .5), rgba(212, 175, 55, .3))
     &:hover
       border-color: rgba(212, 175, 55, .9)
       box-shadow: 0 20px 40px -16px rgba(212, 175, 55, .6)
-      transform: translateY(-5px)
     &.featured
-      border: 1px solid rgba(212, 175, 55, .9)
       background: radial-gradient(400px 200px at 90% 0%, rgba(212, 175, 55, .28), transparent 60%), linear-gradient(165deg, #12294d, #0a1628)
       .pricing-badge
         position: absolute
@@ -157,6 +179,46 @@
       font-size: .92rem
       line-height: 1.7
       margin: 0 0 1.1rem
+  /* Sticky-note links, same language as the airport register button. */
+  .support-card > a, .pricing-cta
+    position: relative
+    display: inline-flex
+    align-items: center
+    height: 44px
+    padding: 0 22px
+    margin-top: auto
+    background: linear-gradient(180deg, #fffde7, #fff59d 55%, #ffee58)
+    color: #5d4037 !important
+    text-decoration: none
+    border: none
+    border-radius: 3px 3px 18px 3px
+    font-weight: 800
+    transform: rotate(-2deg)
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .45), inset 0 -14px 18px -14px rgba(180, 140, 0, .55)
+    transition: transform .2s ease, box-shadow .2s ease
+    &::before
+      content: ''
+      position: absolute
+      top: -7px
+      left: 50%
+      transform: translateX(-50%)
+      width: 14px
+      height: 14px
+      border-radius: 50%
+      background: radial-gradient(circle at 35% 30%, #ff8a80, #d32f2f 60%, #8e0000)
+      box-shadow: 0 3px 5px rgba(0, 0, 0, .35), inset 0 -2px 3px rgba(0, 0, 0, .3)
+    &:hover
+      transform: rotate(0) scale(1.05)
+      box-shadow: 4px 10px 20px rgba(0, 0, 0, .28)
+  .support-card > a
+    align-self: flex-start
+  .pricing-card .pricing-cta
+    align-self: flex-end
+    justify-content: center
+    height: 52px
+    padding: 0 30px
+    font-size: 1rem
+    letter-spacing: .2em
   .support-pay
     color: var(--anzhiyu-secondtext)
     font-size: .9rem
@@ -185,8 +247,6 @@
     font-size: .92rem
     line-height: 1.7
     margin-top: 1.5rem
-  .support-card, .pricing-card
-    cursor: pointer
   a:focus-visible, summary:focus-visible
     outline: 2px solid #d4af37
     outline-offset: 3px
@@ -196,88 +256,3 @@
       transition: none
       &:hover
         transform: none
-  /* Sticky-note links, same language as the airport register button. */
-  .support-card > a, .pricing-cta
-    position: relative
-    display: inline-flex
-    align-items: center
-    height: 44px
-    padding: 0 22px
-    margin-top: auto
-    background: linear-gradient(180deg, #fff59d, #ffee58)
-    color: #5d4037 !important
-    text-decoration: none
-    border-bottom: none
-    border: none
-    border-radius: 2px 2px 14px 2px
-    font-weight: 800
-    transform: rotate(-2deg)
-    box-shadow: 3px 6px 14px rgba(0, 0, 0, .22)
-    transition: transform .2s ease, box-shadow .2s ease
-    &::before
-      content: ''
-      position: absolute
-      top: -10px
-      left: 50%
-      transform: translateX(-50%)
-      width: 18px
-      height: 18px
-      border-radius: 50%
-      background: radial-gradient(circle at 35% 30%, #ff8a80, #d32f2f 60%, #8e0000)
-      box-shadow: 0 3px 5px rgba(0, 0, 0, .35), inset 0 -2px 3px rgba(0, 0, 0, .3)
-    &:hover
-      transform: rotate(0) scale(1.05)
-      box-shadow: 4px 10px 20px rgba(0, 0, 0, .28)
-  .support-grid, .pricing-grid
-    align-items: stretch
-  .support-card, .pricing-card
-    display: flex
-    flex-direction: column
-    height: 100%
-    box-sizing: border-box
-    > a
-      margin-top: auto
-      align-self: flex-start
-  .pricing-card .pricing-cta
-    align-self: stretch
-    justify-content: center
-    height: 52px
-    font-size: 1rem
-    letter-spacing: .2em
-  .support-icon a
-    display: flex
-    background: none
-    box-shadow: none
-    transform: none
-    padding: 0
-    margin: 0
-    height: auto
-    &::before
-      display: none
-  .support-icon img
-    width: 28px !important
-    height: 28px !important
-    object-fit: contain
-    margin: 0 !important
-    border-radius: 0 !important
-    box-shadow: none !important
-  /* Decorative gradient frames, echoing the avatar frame. */
-  .support-card, .pricing-card
-    border: 1px solid transparent
-    background-image: linear-gradient(var(--anzhiyu-card-bg), var(--anzhiyu-card-bg)), linear-gradient(135deg, rgba(212, 175, 55, .85), rgba(122, 90, 248, .55), rgba(212, 175, 55, .25))
-    background-origin: border-box
-    background-clip: padding-box, border-box
-  .pricing-card
-    background-image: linear-gradient(165deg, #0d1f3c, #0a1628), linear-gradient(135deg, rgba(212, 175, 55, .9), rgba(122, 90, 248, .5), rgba(212, 175, 55, .3))
-  .support-card > a, .pricing-cta
-    background: linear-gradient(180deg, #fffde7, #fff59d 55%, #ffee58)
-    border-radius: 3px 3px 18px 3px
-    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, .45), inset 0 -14px 18px -14px rgba(180, 140, 0, .55)
-    &::before
-      width: 14px
-      height: 14px
-      top: -7px
-  .pricing-card .pricing-cta
-    align-self: flex-end
-    width: auto
-    padding: 0 30px
