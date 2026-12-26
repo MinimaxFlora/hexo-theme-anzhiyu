@@ -113,3 +113,39 @@
   &:hover
     transform: rotate(0) scale(1.06)
     box-shadow: 4px 10px 20px rgba(0, 0, 0, 0.28)
+
+/* Download box buttons for firmware posts. */
+#article-container .download-box
+  display: flex
+  flex-wrap: wrap
+  gap: 16px
+  margin: 20px 0
+  a
+    flex: 1 1 260px
+    display: flex
+    align-items: center
+    gap: 14px
+    padding: 18px 20px
+    border-radius: 16px
+    background: linear-gradient(150deg, #123a7a, #0a1f45)
+    color: #fff !important
+    text-decoration: none
+    border: 1px solid rgba(96, 165, 250, .45)
+    box-shadow: 0 14px 30px -14px rgba(10, 31, 69, .8)
+    transition: transform .2s ease, box-shadow .2s ease
+    &:hover
+      transform: translateY(-3px)
+      box-shadow: 0 20px 36px -14px rgba(10, 31, 69, .9)
+    .dl-icon
+      font-size: 2rem
+      line-height: 1
+    .dl-text
+      display: flex
+      flex-direction: column
+      gap: 3px
+      b
+        font-size: 1.05rem
+      span
+        font-size: .82rem
+        opacity: .75
+        word-break: break-all
